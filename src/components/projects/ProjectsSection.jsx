@@ -23,15 +23,13 @@ const ORBS = [
 
 const CATEGORIES = ["All", "Full Stack", "Frontend", "Backend"];
 
+import { useMounted } from "@/hooks/useMounted";
+
 export default function ProjectsSection({ projects }) {
   const shouldReduceMotion = useReducedMotion();
   const { resolvedTheme }  = useTheme();
   const [activeFilter, setActiveFilter] = useState("All");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   // Only use dark styles after mount to prevent hydration mismatch
   const isDark = mounted && resolvedTheme === "dark";

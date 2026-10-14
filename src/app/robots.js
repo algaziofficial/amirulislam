@@ -2,11 +2,11 @@ export default function robots() {
   return {
     rules: [
       {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/"],
       },
     ],
-    sitemap: 'https://amirulislam.vercel.app/sitemap.xml',
-  }
+    sitemap: "https://amirulislam.vercel.app/sitemap.xml",
+  };
 }

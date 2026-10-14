@@ -1,16 +1,59 @@
+import Link from "next/link";
 import ResumePrintButton from "@/components/resume/ResumePrintButton";
+
+export const metadata = {
+  title: "Resume & CV",
+  description:
+    "View and download the professional resume of Amirul Islam, Full Stack Web Developer specializing in MERN Stack, Next.js, React, Node.js, and cloud platforms.",
+  alternates: {
+    canonical: "https://amirulislam.vercel.app/resume",
+  },
+  keywords: [
+    "Amirul Islam resume",
+    "Amirul Islam CV",
+    "Full Stack Developer resume",
+    "MERN Stack Developer CV Bangladesh",
+    "Next.js Developer resume",
+    "hire Amirul Islam",
+  ],
+  openGraph: {
+    title: "Resume & CV | Amirul Islam — Full Stack Developer",
+    description:
+      "Professional resume of Amirul Islam — Full Stack Web Developer from Dhaka, Bangladesh.",
+    url: "https://amirulislam.vercel.app/resume",
+    siteName: "Amirul Islam — Full Stack Developer",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Amirul Islam Resume & CV",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Resume & CV | Amirul Islam — Full Stack Developer",
+    description:
+      "Professional resume of Amirul Islam — Full Stack Web Developer from Dhaka, Bangladesh.",
+    creator: "@amirulislambd",
+    images: ["/og-image.jpg"],
+  },
+};
 
 export default function ResumePage() {
   return (
     <div className="min-h-screen bg-white dark:bg-[#020617] py-12 px-4 print:py-0 print:px-0 print:bg-white">
       {/* Print Button — hidden when printing */}
       <div className="max-w-4xl mx-auto mb-8 flex items-center justify-between print:hidden">
-        <a
+        <Link
           href="/"
           className="flex items-center gap-2 text-slate-500 hover:text-purple-500 transition-colors font-semibold"
         >
           ← Back to Portfolio
-        </a>
+        </Link>
         <ResumePrintButton />
       </div>
 

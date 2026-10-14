@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
+import { useMounted } from "@/hooks/useMounted";
+
 export default function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
   useEffect(() => {
-    setMounted(true);
     
     // Check if device has touch capability
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;

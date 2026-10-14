@@ -19,12 +19,12 @@ const ICONS = [
   { Icon: SiMongodb,     x: "35%",  y: "45%", size: 50, color: "#47A248", delay: 4,   duration: 39 },
 ];
 
+import { useMounted } from "@/hooks/useMounted";
+
 export default function FloatingBackground() {
   const shouldReduceMotion = useReducedMotion();
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
 
   if (!mounted || resolvedTheme !== "dark") return null;
 

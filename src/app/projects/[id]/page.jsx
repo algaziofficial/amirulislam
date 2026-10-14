@@ -23,9 +23,47 @@ export async function generateMetadata({ params }) {
   const project = PROJECTS_DATA.find((p) => p.id === id);
   if (!project) return { title: "Project Not Found" };
 
+  const url = `https://amirulislam.vercel.app/projects/${project.id}`;
+  const ogImage = project.image ? `https://amirulislam.vercel.app${project.image}` : "https://amirulislam.vercel.app/og-image.jpg";
+
   return {
-    title: `${project.title} — Case Study | Amirul Islam`,
-    description: project.description,
+    title: `${project.title} — Case Study`,
+    description: `${project.tagline} ${project.description}`,
+    alternates: {
+      canonical: url,
+    },
+    keywords: [
+      project.title,
+      ...project.tech,
+      "Amirul Islam",
+      "portfolio case study",
+      "full stack web development",
+      "Next.js project",
+      "MERN stack project",
+    ],
+    openGraph: {
+      title: `${project.title} — Case Study | Amirul Islam`,
+      description: project.description,
+      url,
+      siteName: "Amirul Islam — Full Stack Developer",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${project.title} preview screenshot`,
+        },
+      ],
+      locale: "en_US",
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — Case Study | Amirul Islam`,
+      description: project.description,
+      creator: "@amirulislambd",
+      images: [ogImage],
+    },
   };
 }
 
@@ -38,8 +76,28 @@ export default async function ProjectDetailsPage({ params }) {
   const btnPrimaryBg = `linear-gradient(135deg, ${project.accent} 0%, ${project.accentSecondary} 100%)`;
   const cs = project.caseStudy;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": project.title,
+    "description": project.description,
+    "applicationCategory": "WebApplication",
+    "operatingSystem": "All",
+    "author": {
+      "@type": "Person",
+      "name": "Amirul Islam",
+      "url": "https://amirulislam.vercel.app",
+    },
+    "image": project.image ? `https://amirulislam.vercel.app${project.image}` : "https://amirulislam.vercel.app/og-image.jpg",
+    "url": `https://amirulislam.vercel.app/projects/${project.id}`,
+  };
+
   return (
     <div className="min-h-screen py-20 px-4 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="max-w-5xl mx-auto">
 
         {/* Back Button */}
@@ -99,8 +157,8 @@ export default async function ProjectDetailsPage({ params }) {
           </div>
 
           {project.image && (
-            <div className="hidden lg:block relative w-full lg:w-5/12 min-h-[280px] shrink-0 overflow-hidden rounded-[1.5rem] border border-white/10 shadow-2xl">
-              <Image src={project.image} alt={project.title} fill className="object-cover transition-transform duration-700 hover:scale-105" priority />
+            <div className="relative w-full lg:w-5/12 h-[220px] sm:h-[300px] lg:min-h-[280px] shrink-0 overflow-hidden rounded-[1.5rem] border border-white/10 shadow-2xl">
+              <Image src={project.image} alt={`${project.title} Preview`} fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover transition-transform duration-700 hover:scale-105" priority />
             </div>
           )}
         </div>

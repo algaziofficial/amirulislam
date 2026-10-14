@@ -3,7 +3,7 @@
 import ContactSection from "@/components/contact/ContactSection";
 
 export const metadata = {
-  title: "Contact Amirul Islam | Hire Full Stack Developer — Bangladesh",
+  title: "Contact — Hire Full Stack Developer",
   description:
     "Get in touch with Amirul Islam, a Full Stack Web Developer from Dhaka, Bangladesh. Available for freelance projects, collaborations, and full-time opportunities. Expert in MERN Stack & Next.js.",
   alternates: {

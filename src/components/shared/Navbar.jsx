@@ -18,10 +18,11 @@ const NAV_LINKS = [
   { name: "Contact", href: "/#contact" },
 ];
 
+import { useMounted } from "@/hooks/useMounted";
+
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   if (!mounted) return <div className="w-10 h-10" />;
 
   const dark = resolvedTheme === "dark";
@@ -57,11 +58,10 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [clickedLink, setClickedLink] = useState("/#hero");
   const { resolvedTheme } = useTheme();
 
-  useEffect(() => setMounted(true), []);
   const dark = mounted && resolvedTheme === "dark";
 
   useEffect(() => {
@@ -69,8 +69,6 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <header
@@ -80,7 +78,11 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
-          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+          <Link
+            href="/"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-3 shrink-0 group"
+          >
             <motion.div
               whileHover={{ scale: 1.1, rotate: 5 }}
               className="w-10 h-10 rounded-xl overflow-hidden border-2 shadow-[0_0_15px_rgba(124,77,255,0.3)] transition-all duration-300"

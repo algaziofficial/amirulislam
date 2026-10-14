@@ -7,13 +7,14 @@ import { motion } from "framer-motion";
 import { HiCode } from "react-icons/hi";
 import { FaGithub } from "react-icons/fa";
 
+import { useMounted } from "@/hooks/useMounted";
+
 export default function GitHubHeatmap() {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [blockSize, setBlockSize] = useState(14);
 
   useEffect(() => {
-    setMounted(true);
     const handleResize = () => {
       if (window.innerWidth < 640) {
         setBlockSize(10);

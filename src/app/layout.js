@@ -163,7 +163,7 @@ export default function RootLayout({ children }) {
           "https://linkedin.com/in/amirulislambd",
           "https://facebook.com/amirulislambd",
         ],
-        "email": "mailto:amirulislambd@gmail.com",
+        "email": "mailto:amirulislambd313@gmail.com",
       },
       {
         "@type": "WebSite",

@@ -19,7 +19,7 @@ import {
 import heroPng from '@/assets/hero.png'
 
 export const metadata = {
-  title: "About Amirul Islam | Full Stack Developer — Skills, Education & Experience",
+  title: "About — Skills & Experience",
   description:
     "Learn about Amirul Islam — a Full Stack Web Developer from Dhaka, Bangladesh. Proficient in React, Next.js, Node.js, MongoDB, and Flutter. View skills, education, and work experience.",
   alternates: {

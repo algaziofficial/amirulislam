@@ -30,14 +30,12 @@ const fadeUpVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 
+import { useMounted } from "@/hooks/useMounted";
+
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   const isDark = resolvedTheme === "dark";
 

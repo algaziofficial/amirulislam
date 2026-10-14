@@ -30,12 +30,12 @@ const COMETS = [
   { id:4,  startX:"-10%", startY:"65%",  dx: 1200, dy:-150, angle:345, delay:16.0, dur:4.8, len:170 },
 ];
 
+import { useMounted } from "@/hooks/useMounted";
+
 export default function GalaxyBackground() {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => setMounted(true), []);
 
   if (!mounted || resolvedTheme !== "dark") return null;
 

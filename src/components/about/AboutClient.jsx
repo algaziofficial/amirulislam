@@ -5,14 +5,12 @@ import { useTheme } from "next-themes";
 import { useState, useEffect } from "react";
 import { ORBS } from "./AboutData";
 
+import { useMounted } from "@/hooks/useMounted";
+
 export default function AboutClient({ children }) {
   const shouldReduceMotion = useReducedMotion();
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   const isDark = resolvedTheme === "dark";
 

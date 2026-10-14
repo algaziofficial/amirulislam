@@ -15,13 +15,11 @@ const BACKGROUND_ICONS = [
   { Icon: SiTailwindcss, x: "80%", y: "80%", delay: 1 },
 ];
 
-export default function ContactSection() {
-  const [mounted, setMounted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+import { useMounted } from "@/hooks/useMounted";
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+export default function ContactSection() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const mounted = useMounted();
 
   const onSubmit = async (e) => {
     e.preventDefault();
